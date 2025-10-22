@@ -1,0 +1,38 @@
+# Основные зависимости
+aiogram==3.4.1
+aiohttp==3.9.1
+aiofiles==23.2.1
+asyncio==3.4.3
+
+# База данных
+asyncpg==0.29.0
+sqlalchemy==2.0.23
+alembic==1.13.1
+
+# AI и API
+openai==1.6.1
+requests==2.31.0
+httpx==0.26.0
+
+# Парсинг и обработка данных
+beautifulsoup4==4.12.2
+lxml==4.9.3
+wikipedia==1.4.0
+
+# Утилиты
+python-dotenv==1.0.0
+pydantic==2.5.2
+pydantic-settings==2.1.0
+loguru==0.7.2
+
+# Изображения и медиа
+Pillow==10.1.0
+python-magic==0.4.27
+
+# Тестирование
+pytest==7.4.3
+pytest-asyncio==0.21.1
+pytest-mock==3.12.0
+
+# Мониторинг и логирование
+prometheus-client==0.19.0
