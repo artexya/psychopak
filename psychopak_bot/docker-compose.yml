@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  # PostgreSQL база данных
+  postgres:
+    image: postgres:15
+    container_name: psychopak_postgres
+    environment:
+      POSTGRES_DB: psychopak_bot
+      POSTGRES_USER: psychopak_user
+      POSTGRES_PASSWORD: psychopak_password
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    restart: unless-stopped
+
+  # Redis для кэширования
+  redis:
+    image: redis:7-alpine
+    container_name: psychopak_redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # Бот
+  bot:
+    build: .
+    container_name: psychopak_bot
+    environment:
+      - DATABASE_URL=postgresql://psychopak_user:psychopak_password@postgres:5432/psychopak_bot
+      - REDIS_URL=redis://redis:6379
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+    restart: unless-stopped
+    volumes:
+      - ./logs:/app/logs
+
+volumes:
+  postgres_data:
